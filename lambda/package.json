@@ -1,0 +1,14 @@
+{
+  "name": "playwright-lambda-fn",
+  "version": "1.0.0",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.726.0",
+    "@sparticuz/chromium": "^131.0.0",
+    "playwright-core": "^1.49.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.145",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
