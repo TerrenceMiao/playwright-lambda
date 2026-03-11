@@ -77,7 +77,7 @@ export class PlaywrightStack extends cdk.Stack {
             "-c",
             [
               // Ensure npm cache is writable inside bundling container.
-              "npm ci --cache=/tmp/.npm --no-audit --no-fund",
+              "npm ci --cache=/tmp/.npm --no-audit --no-fund --userconfig=/asset-input/.npmrc",
               // Keep playwright-core as a runtime dependency so its package layout remains intact.
               "npx esbuild src/handler.ts --bundle --platform=node --target=node20 --outfile=/asset-output/handler.js --external:@sparticuz/chromium --external:playwright-core --external:chromium-bidi --external:chromium-bidi/*",
               "cp package.json /asset-output/package.json",
@@ -88,6 +88,7 @@ export class PlaywrightStack extends cdk.Stack {
           environment: {
             HOME: "/tmp",
             NPM_CONFIG_CACHE: "/tmp/.npm",
+            NPM_CONFIG_USERCONFIG: "/asset-input/.npmrc",
             NODE_ENV: "production",
           },
         },

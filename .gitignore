@@ -8,3 +8,6 @@ node_modules
 .cdk.staging
 cdk.out
 cdk.context.json
+
+# Local npm credentials for Lambda bundling
+lambda/.npmrc
